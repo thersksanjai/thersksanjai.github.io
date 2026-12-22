@@ -1,0 +1,1112 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Maison De Lune | The Shade House</title>
+<link rel="icon" href="shade-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="maison.css">
+<link rel="stylesheet" href="lux.css">
+
+<style>
+:root{
+  --bg:#fff;
+  --ink:#24201c;
+  --muted:#858078;
+  --line:#e8e5e0;
+  --soft:#f7f6f3;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:"Jost",sans-serif;
+  font-weight:300;
+}
+h1,h2,h3,.mark{font-family:"Playfair Display",serif;font-weight:400}
+a{color:inherit;text-decoration:none}
+button,select{font:inherit}
+
+/* HEADER */
+
+.top{
+  position:fixed;
+  z-index:30;
+  inset:0 0 auto;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:22px 5vw;
+  color:white;
+  transition:background .5s,color .5s;
+}
+
+.top.is-solid{
+  background:rgba(255,255,255,.96);
+  color:var(--ink);
+  backdrop-filter:blur(16px);
+  box-shadow:0 1px 0 #0000000b;
+}
+
+.top .mark{
+  font-size:25px;
+  letter-spacing:.04em;
+}
+
+.top button{
+  background:none;
+  border:0;
+  color:inherit;
+  font:inherit;
+  cursor:pointer;
+}
+
+/* HERO - ORIGINAL OPENING AND ANIMATION */
+
+.hero{
+  height:100svh;
+  min-height:600px;
+  position:relative;
+  overflow:hidden;
+  background:#17130f;
+  color:white;
+  text-align:center;
+}
+
+.hero img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  object-position:center 25%;
+  animation:heroReveal 2.2s cubic-bezier(.22,1,.36,1) both;
+}
+
+.hero div{
+  position:absolute;
+  inset:auto 0 0;
+  padding:140px 24px 9vh;
+  background:linear-gradient(transparent,rgba(20,13,8,.86));
+}
+
+.hero h1{
+  font-size:clamp(64px,12vw,150px);
+  line-height:1;
+  margin:0 0 20px;
+  animation:titleReveal 1.8s .3s both;
+}
+
+.hero p{
+  font-size:13px;
+  letter-spacing:.17em;
+  text-transform:uppercase;
+  animation:fadeUp 1.3s .6s both;
+}
+
+.hero .enter{
+  display:inline-block;
+  margin-top:30px;
+  padding-bottom:7px;
+  border-bottom:1px solid #ffffff9c;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  transition:opacity .3s;
+}
+
+.hero .enter:hover{opacity:.55}
+
+@keyframes heroReveal{
+  from{opacity:0;transform:scale(1.12)}
+  to{opacity:1;transform:scale(1)}
+}
+
+@keyframes titleReveal{
+  from{opacity:0;transform:translateY(25px);filter:blur(8px)}
+  to{opacity:1;transform:translateY(0);filter:blur(0)}
+}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* COLLECTION INTRO */
+
+.collection-intro{
+  text-align:center;
+  padding:100px 24px 65px;
+}
+
+.collection-intro span,
+.end span{
+  font-size:10px;
+  letter-spacing:.25em;
+  color:var(--muted);
+  text-transform:uppercase;
+}
+
+.collection-intro h2{
+  font-size:clamp(38px,5vw,65px);
+  margin:15px 0;
+}
+
+.collection-intro p{
+  font-size:13px;
+  color:var(--muted);
+}
+
+/* CATALOGUE HEADER */
+
+.catalogue-heading{
+  padding:35px 5.5% 22px;
+  border-top:1px solid var(--line);
+}
+
+.breadcrumb{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-size:10px;
+  letter-spacing:1px;
+  color:var(--muted);
+  margin-bottom:28px;
+}
+
+.breadcrumb span{color:#c0bbb4}
+
+.catalogue-heading h2{
+  font-size:clamp(32px,4vw,48px);
+  margin:0;
+  font-weight:400;
+}
+
+.catalogue-heading p{
+  font-size:12px;
+  color:var(--muted);
+  margin:10px 0 0;
+}
+
+/* CATEGORY NAVIGATION */
+
+.category-nav{
+  display:flex;
+  align-items:center;
+  gap:30px;
+  padding:18px 5.5%;
+  border-top:1px solid var(--line);
+  border-bottom:1px solid var(--line);
+  overflow-x:auto;
+  white-space:nowrap;
+}
+
+.category-nav a{
+  font-size:10px;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  color:var(--muted);
+  position:relative;
+  padding:5px 0;
+  transition:color .25s;
+}
+
+.category-nav a:hover,
+.category-nav a.active{color:var(--ink)}
+
+.category-nav a.active:after{
+  content:"";
+  position:absolute;
+  bottom:-19px;
+  left:0;
+  right:0;
+  height:1px;
+  background:var(--ink);
+}
+
+/* FILTER AND SORT */
+
+.catalogue-toolbar{
+  padding:22px 5.5%;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  border-bottom:1px solid var(--line);
+  position:relative;
+}
+
+.filter-trigger{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  background:none;
+  border:0;
+  padding:8px 0;
+  cursor:pointer;
+  font-size:11px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.filter-trigger svg{
+  width:16px;
+  height:16px;
+  stroke:currentColor;
+  fill:none;
+  stroke-width:1.3;
+}
+
+.toolbar-right{
+  display:flex;
+  align-items:center;
+  gap:25px;
+}
+
+.result-count{
+  font-size:11px;
+  color:var(--muted);
+  letter-spacing:.5px;
+}
+
+.sort-select{
+  appearance:none;
+  border:0;
+  outline:none;
+  color:var(--ink);
+  background-color:transparent;
+  font-size:10px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+  padding:8px 22px 8px 0;
+  cursor:pointer;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='10' viewBox='0 0 10 10'%3E%3Cpath d='M2 3.5 5 6.5 8 3.5' fill='none' stroke='%2324201c' stroke-width='1'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;
+  background-position:right center;
+}
+
+.sort-select option{background:white;color:var(--ink)}
+
+/* FILTER PANEL */
+
+.filter-panel{
+  display:none;
+  padding:28px 5.5%;
+  border-bottom:1px solid var(--line);
+  background:#faf9f7;
+}
+
+.filter-panel.open{display:block}
+
+.filter-panel-inner{
+  display:grid;
+  grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:35px;
+  max-width:1100px;
+}
+
+.filter-group h3{
+  font-family:"Jost",sans-serif;
+  font-size:10px;
+  font-weight:500;
+  letter-spacing:1.5px;
+  text-transform:uppercase;
+  margin:0 0 17px;
+}
+
+.filter-options{
+  display:flex;
+  flex-wrap:wrap;
+  gap:9px;
+}
+
+.filter-option{
+  border:1px solid var(--line);
+  background:white;
+  padding:8px 13px;
+  font-size:10px;
+  color:var(--muted);
+  cursor:pointer;
+  transition:all .2s;
+}
+
+.filter-option:hover,
+.filter-option.selected{
+  border-color:var(--ink);
+  color:var(--ink);
+}
+
+.filter-actions{
+  display:flex;
+  justify-content:flex-end;
+  gap:20px;
+  margin-top:25px;
+}
+
+.filter-actions button{
+  border:0;
+  background:none;
+  font-size:10px;
+  letter-spacing:1.2px;
+  text-transform:uppercase;
+  cursor:pointer;
+  padding:8px 0;
+}
+
+.filter-actions .apply{
+  border-bottom:1px solid var(--ink);
+}
+
+/* PRODUCT SECTIONS */
+
+.product-section{
+  padding:35px 5.5% 65px;
+  scroll-margin-top:90px;
+}
+
+.section-heading{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.section-heading h2{
+  font-size:25px;
+  margin:0;
+  font-weight:400;
+}
+
+.section-heading span{
+  color:var(--muted);
+  font-size:10px;
+  letter-spacing:1px;
+}
+
+/* PRODUCT GRID */
+
+.product-grid{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  column-gap:17px;
+  row-gap:38px;
+}
+
+.product-card{
+  min-width:0;
+  animation:productReveal .65s both;
+}
+
+@keyframes productReveal{
+  from{opacity:0;transform:translateY(14px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+.product-image-wrap{
+  position:relative;
+  width:100%;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:#f5f4f1;
+}
+
+.product-image{
+  display:block;
+  width:100%;
+  height:100%;
+  object-fit:cover;
+  transition:transform .8s cubic-bezier(.22,1,.36,1);
+}
+
+.product-card:hover .product-image{
+  transform:scale(1.045);
+}
+
+.product-tag{
+  position:absolute;
+  top:13px;
+  left:13px;
+  z-index:2;
+  background:white;
+  padding:6px 9px;
+  font-size:8px;
+  letter-spacing:1px;
+  text-transform:uppercase;
+}
+
+.product-info{
+  padding:13px 2px 0;
+}
+
+.product-name{
+  font-family:"Jost",sans-serif;
+  font-weight:400;
+  font-size:12px;
+  line-height:1.5;
+  margin:0;
+}
+
+.product-description{
+  color:var(--muted);
+  font-size:10px;
+  margin-top:5px;
+  letter-spacing:.3px;
+}
+
+.product-card[hidden],
+.product-section[hidden]{display:none}
+
+/* EMPTY STATE */
+
+.empty-state{
+  display:none;
+  text-align:center;
+  padding:65px 20px;
+  font-family:"Playfair Display",serif;
+  font-size:24px;
+  color:var(--muted);
+}
+
+/* PAGINATION */
+
+.pagination{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  gap:23px;
+  padding:35px 20px 75px;
+}
+
+.pagination button{
+  background:none;
+  border:0;
+  font-family:"Jost",sans-serif;
+  font-size:11px;
+  color:var(--muted);
+  cursor:pointer;
+  padding:8px;
+}
+
+.pagination button.active{
+  color:var(--ink);
+  border-bottom:1px solid var(--ink);
+}
+
+.pagination button:disabled{
+  opacity:.3;
+  cursor:default;
+}
+
+/* END */
+
+.end{
+  text-align:center;
+  padding:120px 24px;
+  background:#f7f6f3;
+}
+
+.end h2{
+  font-size:clamp(38px,6vw,72px);
+  margin:20px 0 30px;
+}
+
+.ask{
+  display:inline-block;
+  font-size:12px;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  padding-bottom:8px;
+  border-bottom:1px solid var(--ink);
+  transition:opacity .3s;
+}
+
+.ask:hover{opacity:.5}
+
+footer{
+  text-align:center;
+  padding:35px;
+  font-size:11px;
+  letter-spacing:.08em;
+  color:var(--muted);
+  border-top:1px solid var(--line);
+}
+
+/* REVEAL */
+
+.js .reveal{
+  opacity:0;
+  transform:translateY(30px);
+  transition:opacity 1s ease,transform 1s cubic-bezier(.22,1,.36,1);
+}
+
+.js .reveal.is-in{
+  opacity:1;
+  transform:translateY(0);
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1050px){
+  .product-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+
+@media(max-width:700px){
+  .top{padding:17px 20px}
+  .top .mark{font-size:19px}
+
+  .hero{min-height:550px}
+
+  .collection-intro{padding:85px 20px 50px}
+
+  .catalogue-heading{padding:30px 20px 20px}
+  .catalogue-heading h2{font-size:34px}
+
+  .category-nav{padding:17px 20px;gap:25px}
+  .category-nav a{font-size:9px}
+
+  .catalogue-toolbar{padding:18px 20px}
+  .toolbar-right{gap:12px}
+  .result-count{font-size:9px}
+  .sort-select{font-size:9px;max-width:125px}
+
+  .filter-panel{padding:24px 20px}
+  .filter-panel-inner{grid-template-columns:1fr;gap:25px}
+
+  .product-section{padding:28px 20px 48px}
+  .section-heading{margin-bottom:19px}
+  .section-heading h2{font-size:23px}
+
+  .product-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    column-gap:11px;
+    row-gap:28px;
+  }
+
+  .product-name{font-size:11px}
+  .product-description{font-size:9px}
+  .product-tag{top:9px;left:9px;font-size:7px}
+
+  .pagination{padding:25px 20px 55px;gap:16px}
+  .end{padding:90px 20px}
+}
+
+@media(max-width:370px){
+  .toolbar-right{gap:7px}
+  .sort-select{max-width:105px}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{
+    scroll-behavior:auto!important;
+    animation:none!important;
+    transition:none!important;
+  }
+}
+</style>
+
+<script>
+try{
+  if(!sessionStorage.getItem("shadeHouseTempSession")){
+    location.replace("index.html");
+  }
+}catch(e){
+  location.replace("index.html");
+}
+</script>
+
+<script src="house.js" defer></script>
+<script src="lux.js" defer></script>
+<script src="context-menu.js" defer></script>
+</head>
+
+<body>
+
+<header class="top" data-bar>
+  <a href="house.html">The Shade House</a>
+  <a class="mark" href="#top">Maison De Lune</a>
+  <button type="button" data-signout>Sign out</button>
+</header>
+
+<main id="top">
+
+<!-- ORIGINAL OPENING IMAGE AND ANIMATION -->
+
+<section class="hero cx-hero">
+  <img src="assets/eagle.webp" alt="Maison De Lune editorial campaign">
+  <div>
+    <h1>Maison De Lune</h1>
+    <p>Clothing, bags and accessories.</p>
+    <a class="enter" href="#catalogue">Discover the collection</a>
+  </div>
+</section>
+
+<!-- ORIGINAL INTRODUCTION -->
+
+<section class="collection-intro reveal">
+  <span>The first collection</span>
+  <h2>Considered forms.<br>Timeless expression.</h2>
+  <p>A study in silhouette, material and quiet refinement.</p>
+</section>
+
+<!-- CATALOGUE TITLE -->
+
+<section class="catalogue-heading" id="catalogue">
+  <div class="breadcrumb">
+    <a href="house.html">The Shade House</a>
+    <span>/</span>
+    <span>Maison De Lune</span>
+  </div>
+
+  <h2>The Collection</h2>
+  <p>Explore clothing, bags and accessories.</p>
+</section>
+
+<!-- CATEGORY NAVIGATION -->
+
+<nav class="category-nav">
+  <a href="#all" class="active" data-nav-category="all">View All</a>
+  <a href="#clothing" data-nav-category="clothing">Clothing</a>
+  <a href="#bags" data-nav-category="bags">Bags</a>
+  <a href="#accessories" data-nav-category="accessories">Accessories</a>
+</nav>
+
+<!-- FILTER AND SORT -->
+
+<section class="catalogue-toolbar">
+  <button class="filter-trigger" type="button" id="filterToggle" aria-expanded="false">
+    <svg viewBox="0 0 24 24">
+      <path d="M3 6h18M6 12h12M10 18h4"/>
+      <circle cx="8" cy="6" r="1.5" fill="white"/>
+      <circle cx="15" cy="12" r="1.5" fill="white"/>
+      <circle cx="12" cy="18" r="1.5" fill="white"/>
+    </svg>
+    Filter & Sort
+  </button>
+
+  <div class="toolbar-right">
+    <span class="result-count" id="resultCount">12 Pieces</span>
+    <select class="sort-select" id="sortSelect" aria-label="Sort products">
+      <option value="featured">Featured</option>
+      <option value="az">Name: A to Z</option>
+      <option value="za">Name: Z to A</option>
+    </select>
+  </div>
+</section>
+
+<!-- FILTER PANEL -->
+
+<section class="filter-panel" id="filterPanel">
+  <div class="filter-panel-inner">
+
+    <div class="filter-group">
+      <h3>Categories</h3>
+      <div class="filter-options">
+        <button class="filter-option selected" data-filter-category="all">View All</button>
+        <button class="filter-option" data-filter-category="clothing">Clothing</button>
+        <button class="filter-option" data-filter-category="bags">Bags</button>
+        <button class="filter-option" data-filter-category="accessories">Accessories</button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h3>Collection</h3>
+      <div class="filter-options">
+        <button class="filter-option selected" data-filter-collection="all">All Pieces</button>
+        <button class="filter-option" data-filter-collection="featured">Featured</button>
+      </div>
+    </div>
+
+    <div class="filter-group">
+      <h3>Display</h3>
+      <div class="filter-options">
+        <button class="filter-option selected" data-display="all">All Products</button>
+        <button class="filter-option" data-display="new">New Arrivals</button>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="filter-actions">
+    <button type="button" id="clearFilters">Clear All</button>
+    <button type="button" class="apply" id="applyFilters">View Results</button>
+  </div>
+</section>
+
+<!-- CLOTHING -->
+
+<section class="product-section" id="clothing" data-section="clothing">
+
+  <div class="section-heading">
+    <h2>Clothing</h2>
+    <span>01 / 03</span>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card" data-name="The Long Coat" data-order="1" data-collection="featured" data-new="yes">
+      <div class="product-image-wrap">
+        <span class="product-tag">New</span>
+        <img class="product-image" src="assets/eagle.jpg" alt="The Long Coat" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Long Coat</h3>
+        <p class="product-description">Clothing</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Column Dress" data-order="2" data-collection="featured" data-new="yes">
+      <div class="product-image-wrap">
+        <span class="product-tag">New</span>
+        <img class="product-image" src="assets/panther.jpeg" alt="The Column Dress" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Column Dress</h3>
+        <p class="product-description">Clothing</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Tailored Jacket" data-order="3" data-collection="standard" data-new="no">
+      <div class="product-image-wrap">
+        <img class="product-image" src="assets/butterfly.jpeg" alt="The Tailored Jacket" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Tailored Jacket</h3>
+        <p class="product-description">Clothing</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Evening Form" data-order="4" data-collection="standard" data-new="no">
+      <div class="product-image-wrap">
+        <img class="product-image" src="assets/eagle.webp" alt="The Evening Form" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Evening Form</h3>
+        <p class="product-description">Clothing</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- BAGS -->
+
+<section class="product-section" id="bags" data-section="bags">
+
+  <div class="section-heading">
+    <h2>Bags</h2>
+    <span>02 / 03</span>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card" data-name="The Arc Bag" data-order="5" data-collection="featured" data-new="yes">
+      <div class="product-image-wrap">
+        <span class="product-tag">New</span>
+        <img class="product-image" src="assets/panther2.jpeg" alt="The Arc Bag" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Arc Bag</h3>
+        <p class="product-description">Bags</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Day Tote" data-order="6" data-collection="featured" data-new="yes">
+      <div class="product-image-wrap">
+        <span class="product-tag">New</span>
+        <img class="product-image" src="assets/eagle.webp" alt="The Day Tote" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Day Tote</h3>
+        <p class="product-description">Bags</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Weekender" data-order="7" data-collection="standard" data-new="no">
+      <div class="product-image-wrap">
+        <img class="product-image" src="assets/butterfly.jpeg" alt="The Weekender" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Weekender</h3>
+        <p class="product-description">Bags</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Evening Clutch" data-order="8" data-collection="standard" data-new="no">
+      <div class="product-image-wrap">
+        <img class="product-image" src="assets/eagle.jpg" alt="The Evening Clutch" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Evening Clutch</h3>
+        <p class="product-description">Bags</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<!-- ACCESSORIES -->
+
+<section class="product-section" id="accessories" data-section="accessories">
+
+  <div class="section-heading">
+    <h2>Accessories</h2>
+    <span>03 / 03</span>
+  </div>
+
+  <div class="product-grid">
+
+    <article class="product-card" data-name="The Silk Scarf" data-order="9" data-collection="featured" data-new="yes">
+      <div class="product-image-wrap">
+        <span class="product-tag">New</span>
+        <img class="product-image" src="assets/peacock.jpg" alt="The Silk Scarf" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Silk Scarf</h3>
+        <p class="product-description">Accessories</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Frames" data-order="10" data-collection="featured" data-new="yes">
+      <div class="product-image-wrap">
+        <span class="product-tag">New</span>
+        <img class="product-image" src="assets/panther.jpeg" alt="The Frames" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Frames</h3>
+        <p class="product-description">Accessories</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Leather Belt" data-order="11" data-collection="standard" data-new="no">
+      <div class="product-image-wrap">
+        <img class="product-image" src="assets/eagle.jpg" alt="The Leather Belt" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Leather Belt</h3>
+        <p class="product-description">Accessories</p>
+      </div>
+    </article>
+
+    <article class="product-card" data-name="The Fine Cuff" data-order="12" data-collection="standard" data-new="no">
+      <div class="product-image-wrap">
+        <img class="product-image" src="assets/butterfly.jpeg" alt="The Fine Cuff" loading="lazy">
+      </div>
+      <div class="product-info">
+        <h3 class="product-name">The Fine Cuff</h3>
+        <p class="product-description">Accessories</p>
+      </div>
+    </article>
+
+  </div>
+</section>
+
+<div class="empty-state" id="emptyState">
+  No pieces found.
+</div>
+
+<!-- PAGINATION STYLE -->
+
+<nav class="pagination" aria-label="Catalogue pagination">
+  <button type="button" disabled aria-label="Previous page">‹</button>
+  <button type="button" class="active" aria-current="page">1</button>
+  <button type="button" disabled>2</button>
+  <button type="button" disabled>3</button>
+  <button type="button" disabled aria-label="Next page">›</button>
+</nav>
+
+<!-- END -->
+
+<section class="end reveal">
+  <span>Maison De Lune</span>
+  <h2>The full wardrobe<br>is coming.</h2>
+  <a class="ask" href="mailto:concierge@example.com?subject=Maison%20De%20Lune">
+    Request an invitation
+  </a>
+</section>
+
+</main>
+
+<footer>
+  © The Shade House <span data-year></span>
+</footer>
+
+<script>
+/* REVEAL */
+
+document.documentElement.classList.add("js");
+
+if("IntersectionObserver" in window){
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{
+      if(entry.isIntersecting){
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      }
+    });
+  },{threshold:.12});
+
+  document.querySelectorAll(".reveal").forEach(el=>{
+    observer.observe(el);
+  });
+}
+
+/* HEADER */
+
+const header=document.querySelector("[data-bar]");
+
+function updateHeader(){
+  header.classList.toggle("is-solid",window.scrollY>60);
+}
+
+window.addEventListener("scroll",updateHeader,{passive:true});
+updateHeader();
+
+/* YEAR */
+
+document.querySelectorAll("[data-year]").forEach(el=>{
+  el.textContent=new Date().getFullYear();
+});
+
+/* CATALOGUE FILTERING */
+
+const filterToggle=document.getElementById("filterToggle");
+const filterPanel=document.getElementById("filterPanel");
+const sortSelect=document.getElementById("sortSelect");
+const resultCount=document.getElementById("resultCount");
+const emptyState=document.getElementById("emptyState");
+
+const sections=[...document.querySelectorAll("[data-section]")];
+const allCards=[...document.querySelectorAll(".product-card")];
+
+let activeCategory="all";
+let activeCollection="all";
+let activeDisplay="all";
+
+filterToggle.addEventListener("click",()=>{
+  const open=filterPanel.classList.toggle("open");
+  filterToggle.setAttribute("aria-expanded",String(open));
+});
+
+function selectOption(attribute,value){
+  document.querySelectorAll("["+attribute+"]").forEach(button=>{
+    button.classList.toggle(
+      "selected",
+      button.getAttribute(attribute)===value
+    );
+  });
+}
+
+document.querySelectorAll("[data-filter-category]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    activeCategory=button.dataset.filterCategory;
+    selectOption("data-filter-category",activeCategory);
+  });
+});
+
+document.querySelectorAll("[data-filter-collection]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    activeCollection=button.dataset.filterCollection;
+    selectOption("data-filter-collection",activeCollection);
+  });
+});
+
+document.querySelectorAll("[data-display]").forEach(button=>{
+  button.addEventListener("click",()=>{
+    activeDisplay=button.dataset.display;
+    selectOption("data-display",activeDisplay);
+  });
+});
+
+function updateCatalogue(){
+  let visibleCount=0;
+
+  sections.forEach(section=>{
+    const category=section.dataset.section;
+    const cards=[...section.querySelectorAll(".product-card")];
+
+    let visibleCards=cards.filter(card=>{
+      const categoryMatch=activeCategory==="all"||category===activeCategory;
+      const collectionMatch=activeCollection==="all"||
+        card.dataset.collection===activeCollection;
+      const displayMatch=activeDisplay==="all"||
+        card.dataset.new==="yes";
+
+      return categoryMatch&&collectionMatch&&displayMatch;
+    });
+
+    const sort=sortSelect.value;
+
+    if(sort==="az"){
+      visibleCards.sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name));
+    }else if(sort==="za"){
+      visibleCards.sort((a,b)=>b.dataset.name.localeCompare(a.dataset.name));
+    }else{
+      visibleCards.sort((a,b)=>Number(a.dataset.order)-Number(b.dataset.order));
+    }
+
+    cards.forEach(card=>card.hidden=true);
+
+    visibleCards.forEach(card=>{
+      card.hidden=false;
+      section.querySelector(".product-grid").appendChild(card);
+    });
+
+    section.hidden=visibleCards.length===0;
+    visibleCount+=visibleCards.length;
+  });
+
+  resultCount.textContent=visibleCount+
+    (visibleCount===1?" Piece":" Pieces");
+
+  emptyState.style.display=visibleCount===0?"block":"none";
+
+  document.querySelectorAll("[data-nav-category]").forEach(link=>{
+    link.classList.toggle(
+      "active",
+      link.dataset.navCategory===activeCategory
+    );
+  });
+}
+
+sortSelect.addEventListener("change",updateCatalogue);
+
+document.querySelectorAll("[data-nav-category]").forEach(link=>{
+  link.addEventListener("click",event=>{
+    event.preventDefault();
+    activeCategory=link.dataset.navCategory;
+    selectOption("data-filter-category",activeCategory);
+    updateCatalogue();
+
+    document.getElementById("catalogue").scrollIntoView({
+      behavior:"smooth",
+      block:"start"
+    });
+  });
+});
+
+document.getElementById("clearFilters").addEventListener("click",()=>{
+  activeCategory="all";
+  activeCollection="all";
+  activeDisplay="all";
+  sortSelect.value="featured";
+
+  selectOption("data-filter-category","all");
+  selectOption("data-filter-collection","all");
+  selectOption("data-display","all");
+
+  updateCatalogue();
+});
+
+document.getElementById("applyFilters").addEventListener("click",()=>{
+  updateCatalogue();
+  filterPanel.classList.remove("open");
+  filterToggle.setAttribute("aria-expanded","false");
+});
+
+updateCatalogue();
+</script>
+
+</body>
+</html>

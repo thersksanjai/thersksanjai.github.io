@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#171715" />
+    <meta name="description" content="The private members' house for fragrance, fashion, fine jewellery and considered software." />
+    <title>Welcome to The Shade House</title>
+    <link rel="icon" href="shade-mark.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Italiana&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <script src="app.js" defer></script>
+    <script src="context-menu.js" defer></script>
+  </head>
+  <body>
+    <div class="film" aria-hidden="true">
+      <video class="film__video" autoplay muted loop playsinline preload="auto">
+        <source src="abstract-loop.mp4" type="video/mp4" />
+      </video>
+    </div>
+    <div class="veil" aria-hidden="true"></div>
+    <header class="masthead">
+      <a class="wordmark" href="index.html" aria-label="The Shade House home">THE SHADE HOUSE</a>
+      <button class="back-link back-button" type="button" data-show-login aria-label="Back to login" title="Back to login"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M12.5 4.5 7 10l5.5 5.5M7.5 10H17" /></svg></button>
+    </header>
+    <main class="entry page-view is-active" data-view="login">
+      <div class="entry__intro">
+        <h1><span>Welcome to</span><em>The Shade House</em></h1>
+      </div>
+      <form class="login-card" data-login-form>
+        <label class="field"><span>Client ID</span><input autocomplete="username" name="clientId" inputmode="numeric" autocapitalize="off" spellcheck="false" placeholder="Enter your client ID" required /></label>
+        <label class="field"><span>Password</span><input autocomplete="current-password" name="password" type="password" placeholder="Enter your password" required /></label>
+        <button class="button button--dark" type="submit"><span class="button__label">Enter the house</span></button>
+        <p class="card-note" data-login-message aria-live="polite"></p>
+        <a class="member-link" href="#membership" data-show-membership>Become a member</a>
+      </form>
+    </main>
+    <main class="application page-view" data-view="membership" aria-hidden="true" inert>
+      <section class="application__intro">
+        <h1>Become a <em>member.</em></h1>
+        <p>Tell us a little about yourself.</p>
+      </section>
+      <form class="application-card" data-application-form>
+        <div class="form-grid">
+          <label class="field"><span>First name</span><input autocomplete="given-name" name="firstName" placeholder="First name" required /></label>
+          <label class="field"><span>Last name</span><input autocomplete="family-name" name="lastName" placeholder="Last name" required /></label>
+          <label class="field"><span>Mobile</span><input autocomplete="tel" name="mobile" type="tel" placeholder="Your mobile number" required /></label>
+          <label class="field"><span>Email</span><input autocomplete="email" name="email" type="email" placeholder="you@example.com" required /></label>
+          <label class="field field--wide"><span>Address</span><input autocomplete="street-address" name="address" placeholder="Street address, city and postal code" required /></label>
+          <label class="field field--wide"><span>Nationality</span><input autocomplete="country-name" name="nationality" placeholder="Nationality" required /></label>
+        </div>
+        <fieldset class="plans">
+          <legend>Your preferred membership</legend>
+          <div class="plan-grid">
+            <label class="plan"><input type="radio" name="plan" value="Free" checked required /><span>Free</span></label>
+            <label class="plan plan--locked" title="Coming soon"><input type="radio" name="plan" value="Silver" disabled /><span>Silver</span></label>
+            <label class="plan plan--locked" title="Coming soon"><input type="radio" name="plan" value="Gold" disabled /><span>Gold</span></label>
+            <label class="plan plan--locked" title="Coming soon"><input type="radio" name="plan" value="Platinum" disabled /><span>Platinum</span></label>
+            <label class="plan plan--locked" title="Coming soon"><input type="radio" name="plan" value="Diamond" disabled /><span>Diamond</span></label>
+            <label class="plan plan--locked" title="Coming soon"><input type="radio" name="plan" value="Bespoke" disabled /><span>Bespoke</span></label>
+          </div>
+        </fieldset>
+        <button class="button button--dark" type="submit"><span class="button__label">Submit your interest</span></button>
+        <p class="application-card__note" data-application-message aria-live="polite">Free membership is open now. Other tiers are coming soon.</p>
+      </form>
+    </main>
+    <footer class="footer">
+      <span class="footer__copyright">© The Shade House <span data-year></span></span>
+      <nav class="footer__links" aria-label="Footer">
+        <a href="#privacy" data-info="privacy">Privacy</a><a href="#terms" data-info="terms">Terms</a><a href="#contact" data-info="contact">Contact</a>
+      </nav>
+    </footer>
+    <dialog class="notice" data-notice><button class="notice__close" type="button" aria-label="Close">×</button><span class="eyebrow" data-notice-eyebrow></span><h2 data-notice-title></h2><p data-notice-copy></p></dialog>
+  </body>
+</html>

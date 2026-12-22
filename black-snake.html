@@ -1,0 +1,22 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Black Snake | The Shade House</title><link rel="icon" href="shade-mark.svg"><link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;500&display=swap" rel="stylesheet"><link rel="stylesheet" href="maison.css"><link rel="stylesheet" href="lux.css"><style>body{background:#000;color:#eef4f0;--bg:#000;font-family:"Space Grotesk",sans-serif;text-align:center}h1,h2,h3,.mark{font-family:"Space Grotesk",sans-serif}
+.hero{height:100svh;position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;padding:24px}canvas{position:absolute;inset:0;width:100%;height:100%}.hero>:not(canvas){position:relative;pointer-events:none}
+h1{font-size:clamp(56px,13vw,180px);letter-spacing:-.05em;background:linear-gradient(#fff,#4d5c53);-webkit-background-clip:text;color:transparent}
+.soon{color:#7dffb0}.try{padding:120px 24px}.tabs{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin:40px 0}
+.tabs button{font:inherit;color:inherit;background:none;border:1px solid #fff3;border-radius:99px;padding:12px 28px;cursor:pointer}.tabs button[aria-pressed=true]{background:#7dffb0;color:#000}
+.panel{max-width:640px;margin:auto;padding:80px 32px;border:1px solid #fff2;border-radius:28px;background:radial-gradient(400px at var(--mx,50%) var(--my,0%),#7dffb033,#0a0d0b);transform:perspective(900px) rotateX(var(--rx,0deg)) rotateY(var(--ry,0deg));transition:transform .2s}</style>
+<script>try{if(!sessionStorage.getItem("shadeHouseTempSession"))location.replace("index.html")}catch(e){location.replace("index.html")}</script><script src="house.js" defer></script><script src="lux.js" defer></script><script src="context-menu.js" defer></script></head><body><header class="top" data-bar><a href="house.html">The Shade House</a><a class="mark" href="#top">Black Snake</a><button type="button" data-signout>Sign out</button></header><main id="top"><section class="hero"><canvas aria-hidden="true"></canvas><p class="soon">Launching soon</p><h1>Black Snake</h1><p>Thoughtful technology with a sense of purpose, clarity and character.<br>Move your cursor or finger. It follows.</p></section>
+</main><footer>© The Shade House <span data-year></span></footer><script>
+const c=document.querySelector("canvas"),x=c.getContext("2d"),calm=matchMedia("(prefers-reduced-motion: reduce)").matches;
+const size=()=>{c.width=c.clientWidth;c.height=c.clientHeight};size();addEventListener("resize",size);
+const body=Array.from({length:45},()=>({x:0,y:c.height*.8}));let aim=null,last=0;
+c.parentElement.onpointermove=e=>{const r=c.getBoundingClientRect();aim={x:e.clientX-r.left,y:e.clientY-r.top};last=performance.now()};
+function frame(t){const g=t-last<2500&&aim?aim:{x:c.width*(.5+.4*Math.sin(t/1700)),y:c.height*(.5+.34*Math.sin(t/1100))};
+body[0].x+=(g.x-body[0].x)*.08;body[0].y+=(g.y-body[0].y)*.08;x.clearRect(0,0,c.width,c.height);
+body.forEach((p,i)=>{if(i){const q=body[i-1],d=Math.hypot(p.x-q.x,p.y-q.y)||1;if(d>11){p.x=q.x+(p.x-q.x)*11/d;p.y=q.y+(p.y-q.y)*11/d}}
+x.lineWidth=2.5;x.shadowColor="#7dffb0";x.shadowBlur=i?0:24;x.beginPath();x.arc(p.x,p.y,Math.max(2,15-i*.3),0,7);x.fillStyle="#0b2a18";x.strokeStyle=`rgba(125,255,176,${1-i/50})`;x.stroke();x.fill()});if(!calm)requestAnimationFrame(frame)}
+requestAnimationFrame(frame);
+const h=document.querySelector(".panel h3"),tabs=document.querySelectorAll(".tabs button");
+tabs.forEach(b=>b.onclick=()=>{tabs.forEach(o=>o.setAttribute("aria-pressed",o===b));h.textContent=b.dataset.t;h.animate([{opacity:0,translate:"0 16px"},{opacity:1,translate:"0 0"}],500)});
+const n=document.querySelector(".panel");n.onpointermove=e=>{const r=n.getBoundingClientRect(),a=(e.clientX-r.left)/r.width,b=(e.clientY-r.top)/r.height;for(const[k,v]of[["--mx",a*100+"%"],["--my",b*100+"%"],["--ry",(a-.5)*(calm?0:10)+"deg"],["--rx",(.5-b)*(calm?0:10)+"deg"]])n.style.setProperty(k,v)};
+n.onpointerleave=()=>n.removeAttribute("style");
+</script></body></html>

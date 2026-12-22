@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Celestia | The Shade House</title><link rel="icon" href="shade-mark.svg">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400&family=Jost:wght@300;400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="celestia.css"><link rel="stylesheet" href="lux.css">
+<script>try{if(!sessionStorage.getItem("shadeHouseTempSession"))location.replace("index.html")}catch(e){location.replace("index.html")}</script>
+<script src="house.js" defer></script><script src="lux.js" defer></script><script src="context-menu.js" defer></script></head>
+<body>
+<header class="top" data-bar><a href="house.html">The Shade House</a><a class="mark" href="#top">Celestia</a><button type="button" data-signout>Sign out</button></header>
+<main id="top">
+<section class="cx-hero"><img src="assets/peacock.jpg" alt="Two white peacocks against a midnight sky"><div><h1>Celestia</h1><p>Fine jewellery shaped by light.</p><a href="#pieces">See the first pieces</a></div></section>
+<section class="grid" id="pieces" aria-label="The first pieces"><article class="piece reveal"><svg viewBox="0 0 200 200" aria-hidden="true"><ellipse cx="100" cy="128" rx="48" ry="44"/><path d="M58 107Q100 72 142 107"/><path d="M100 44L119.2 68L100 92L80.8 68Z M80.8 68H119.2 M100 44L92.8 68L100 92L107.2 68Z"/></svg><h3>Plume</h3><p>A pear-cut stone held where two fine bands cross.</p><button type="button" data-piece="Plume ring">Request a viewing</button></article><article class="piece reveal"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M40 30Q55 125 100 130Q145 125 160 30"/><path d="M100 129L116.8 150L100 171L83.2 150Z M83.2 150H116.8 M100 129L93.7 150L100 171L106.3 150Z"/></svg><h3>Vesper</h3><p>A single drop on a chain drawn as fine as thread.</p><button type="button" data-piece="Vesper pendant">Request a viewing</button></article><article class="piece reveal"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="62" cy="55" r="7"/><circle cx="138" cy="55" r="7"/><path d="M62 62Q48 100 70 122M138 62Q152 100 130 122"/><path d="M70 122L86.0 142L70 162L54.0 142Z M54.0 142H86.0 M70 122L64.0 142L70 162L76.0 142Z"/><path d="M130 122L146.0 142L130 162L114.0 142Z M114.0 142H146.0 M130 122L124.0 142L130 162L136.0 142Z"/></svg><h3>Twin Crest</h3><p>Two crests that turn towards each other.</p><button type="button" data-piece="Twin Crest earrings">Request a viewing</button></article><article class="piece reveal"><svg viewBox="0 0 200 200" aria-hidden="true"><path d="M75 62C20 75 20 145 100 148S180 75 125 62"/><path d="M75 49L85.4 62L75 75L64.6 62Z M64.6 62H85.4 M75 49L71.1 62L75 75L78.9 62Z"/><path d="M125 49L135.4 62L125 75L114.6 62Z M114.6 62H135.4 M125 49L121.1 62L125 75L128.9 62Z"/></svg><h3>Halo</h3><p>An open line of light, finished with two stones.</p><button type="button" data-piece="Halo bracelet">Request a viewing</button></article></section>
+<section class="bespoke reveal"><h2>Yours alone</h2><ol><li><b>Conversation</b>Tell us who it is for and what it should remember.</li><li><b>Drawing</b>We sketch by hand and refine with you.</li><li><b>Making</b>Your approved design is set and finished.</li></ol><button type="button" data-piece="Bespoke commission">Begin a commission</button></section>
+</main>
+<footer>© The Shade House <span data-year></span></footer>
+<dialog><form method="dialog"><button aria-label="Close">×</button></form><h2></h2><form class="ask"><label>Your message<textarea required rows="4" placeholder="Preferred date, city and anything we should know"></textarea></label><button>Open email to send</button></form></dialog>
+<script>
+const d=document.querySelector("dialog");let item="";
+document.querySelectorAll("[data-piece]").forEach(b=>b.onclick=()=>{item=b.dataset.piece;d.querySelector("h2").textContent=item;d.showModal()});
+d.querySelector(".ask").onsubmit=e=>{e.preventDefault();location.href="mailto:concierge@example.com?subject="+encodeURIComponent(item)+"&body="+encodeURIComponent(d.querySelector("textarea").value)};
+</script></body></html>

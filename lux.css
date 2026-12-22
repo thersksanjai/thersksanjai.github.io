@@ -1,0 +1,20 @@
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:lx-out .45s ease both}
+::view-transition-new(root){animation:lx-in .9s cubic-bezier(.22,1,.36,1) both}
+@keyframes lx-out{to{opacity:0}}
+@keyframes lx-in{from{opacity:0;clip-path:inset(8% 0 0)}}
+.lx-line{position:fixed;inset:0 0 auto;height:2px;background:#b79b65;transform-origin:0 0;transform:scaleX(0);z-index:99;pointer-events:none}
+.maison,.lhero{overflow:hidden}
+.maison::after,.lhero::after{content:"";position:absolute;inset:0;pointer-events:none;mix-blend-mode:soft-light;background:radial-gradient(420px at var(--x,50%) var(--y,50%),#fff,transparent 70%);opacity:0;transition:opacity .8s}
+.maison:hover::after,.lhero:hover::after{opacity:.8}
+.maison__img{transition:scale 1.6s cubic-bezier(.22,1,.36,1),clip-path 1.5s cubic-bezier(.77,0,.18,1)}
+.js .maison.reveal:not(.is-in) .maison__img{clip-path:inset(50% 0)}
+.maison__img{clip-path:inset(0)}
+.maison:hover .maison__img{scale:1.06}
+.lhero__img{scale:1.12;translate:0 var(--p,0px);will-change:translate}
+.lhero__copy h1,.lhero__copy h2,.hero__copy h1,.entry__intro h1{animation:lx-title 1.8s cubic-bezier(.22,1,.36,1) both}
+.lhero__copy h1,.lhero__copy h2{animation-timeline:view();animation-range:entry 20% cover 45%}
+@keyframes lx-title{from{opacity:0;letter-spacing:.3em;filter:blur(10px)}}
+.lunara .btn{transition:letter-spacing .5s,background-color .5s,color .5s}
+.lunara .btn:hover{letter-spacing:.3em}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.lhero__img{scale:1;translate:none}.maison__img{clip-path:none!important}}
