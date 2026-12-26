@@ -87,9 +87,6 @@
         <li><button type="button" data-menu="high-jewellery" class="ma-nav-link">High Jewellery</button></li>
         <li><button type="button" data-menu="jewellery" class="ma-nav-link">Premium Jewellery</button></li>
         <li><button type="button" data-menu="watches" class="ma-nav-link">Jewellery</button></li>
-       <!--<li><button type="button" data-menu="bags" class="ma-nav-link">Bags and Accessories</button></li>
-        <li><button type="button" data-menu="fragrances" class="ma-nav-link">Fragrances</button></li>
-        <li><button type="button" data-menu="home" class="ma-nav-link">Home &amp; Stationery</button></li>-->
         <li><button type="button" data-menu="news" class="ma-nav-link">News</button></li>
         <li><span class="ma-nav-divider" aria-hidden="true"></span></li>
         <li>
@@ -109,7 +106,6 @@
     <!-- CENTERED MEGA-MENU PANEL WITH SINGLE-ROW 5-TAB & 5-CARD CAROUSELS -->
     <div id="cm-mega-panel" class="mega-menu-panel" aria-hidden="true">
       <div class="cm-inner">
-        <!-- Second-level Tabs Carousel (shows arrows when > 5 tabs) -->
         <div class="cm-tabs-wrap">
           <button type="button" class="cm-tab-arrow cm-tab-arrow-prev" id="cm-tabs-prev" aria-label="Previous categories" hidden>
             <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -122,7 +118,6 @@
           </button>
         </div>
 
-        <!-- Product Cards Carousel (shows arrows when > 5 cards) -->
         <div class="cm-strip-wrap">
           <button type="button" class="cm-arrow cm-arrow-prev" id="cm-prev" aria-label="Previous items" hidden>
             <svg viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7"/></svg>
@@ -255,7 +250,6 @@
   </dialog>
 
   <script>
-    // Viewing Request Dialog
     const d = document.querySelector("dialog");
     let item = "";
     document.querySelectorAll("[data-piece]").forEach(b => {
@@ -270,7 +264,6 @@
       location.href = "mailto:concierge@example.com?subject=" + encodeURIComponent(item) + "&body=" + encodeURIComponent(d.querySelector("textarea").value);
     };
 
-    // Distinct placeholder images for every category & sub-category
     const u = id => `https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=600&q=80`;
 
     const menuData = {
@@ -365,54 +358,6 @@
           ]
         }
       },
-      "bags": {
-        label: "Bags and Accessories",
-        tabs: {
-          "Bags": [
-            { title: "Le Sac Aurelia", src: u("1584917865442-de89df76afd3"), href: "#pieces" },
-            { title: "Evening Clutch", src: u("1548036328-c9fa89d128fa"), href: "#pieces" },
-            { title: "Structured Tote", src: u("1590874103328-eac38a683ce7"), href: "#pieces" },
-            { title: "Crossbody Mini", src: u("1566150905458-1bf1fc113f0d"), href: "#pieces" }
-          ],
-          "Accessories": [
-            { title: "Silk Scarves", src: u("1601924994987-69e26d50dc26"), href: "#pieces" },
-            { title: "Classic Eyewear", src: u("1511499767150-a48a237f0083"), href: "#pieces" },
-            { title: "Leather Belts", src: u("1553062407-98eeb64c6a62"), href: "#pieces" },
-            { title: "Card Holders", src: u("1627123424574-724758594e93"), href: "#pieces" }
-          ]
-        }
-      },
-      "fragrances": {
-        label: "Fragrances",
-        tabs: {
-          "Haute Parfumerie": [
-            { title: "L'Essence d'Aurelia", src: u("1541643600914-78b084683601"), href: "#pieces" },
-            { title: "Private Reserve", src: u("1594035910387-fea47794261f"), href: "#pieces" },
-            { title: "Oud & Amber", src: u("1592945403244-b3fbafd7f539"), href: "#pieces" },
-            { title: "Nuit Blanche", src: u("1588405748880-12d1d2a59f75"), href: "#pieces" }
-          ],
-          "Gift Sets": [
-            { title: "Discovery Coffret", src: u("1523293182086-7651a899d37f"), href: "#pieces" },
-            { title: "Travel Duo", src: u("1595425970377-c9703cf48b6d"), href: "#pieces" },
-            { title: "Scented Candle Set", src: u("1602874801007-bd458bb1b8b6"), href: "#pieces" }
-          ]
-        }
-      },
-      "home": {
-        label: "Home & Stationery",
-        tabs: {
-          "Objects": [
-            { title: "Scented Candles", src: u("1602874801007-bd458bb1b8b6"), href: "#pieces" },
-            { title: "Ceramic Vessels", src: u("1578500494198-246f612d3b3d"), href: "#pieces" },
-            { title: "Table Objects", src: u("1616046229478-9901c5536a45"), href: "#pieces" }
-          ],
-          "Stationery": [
-            { title: "Fountain Pens", src: u("1583485088034-697b5bc54ccd"), href: "#pieces" },
-            { title: "Leather Journals", src: u("1544716278-ca5e3f4abd8c"), href: "#pieces" },
-            { title: "Wax Seal Kits", src: u("1517842645767-c639042777db"), href: "#pieces" }
-          ]
-        }
-      },
       "news": {
         label: "News",
         tabs: {
@@ -423,21 +368,9 @@
             { title: "Paris Preview", src: u("1502602898657-3e91760cbb34"), href: "#bespoke" }
           ]
         }
-      },
-      "maison": {
-        label: "La Maison",
-        tabs: {
-          "Heritage": [
-            { title: "Our Global Salons", src: u("1582037928769-181f2644ecb7"), href: "#bespoke" },
-            { title: "Spirit of Craft", src: u("1589674781759-c21c37956a44"), href: "#bespoke" },
-            { title: "Bespoke Process", src: u("1602751584552-8ba73aad10e1"), href: "#bespoke" },
-            { title: "Private Appointments", src: u("1502602898657-3e91760cbb34"), href: "#footer" }
-          ]
-        }
       }
     };
 
-    // Build flat searchable index from all menu items
     const searchIndex = [];
     Object.values(menuData).forEach(cat => {
       Object.entries(cat.tabs).forEach(([subName, items]) => {
@@ -447,38 +380,29 @@
       });
     });
 
-    // Sticky nav shadow
     const stickyWrapper = document.getElementById("sticky-nav-wrapper");
     window.addEventListener("scroll", () => {
       stickyWrapper.classList.toggle("is-scrolled", window.scrollY > 80);
     }, { passive: true });
 
-    // Desktop Centered Mega-Menu:
-    // 1) Second-level tabs carousel (arrows appear when > 5 tabs)
-    // 2) Product cards carousel (arrows appear when > 5 cards)
     const navButtons = document.querySelectorAll("[data-menu]");
     const megaPanel = document.getElementById("cm-mega-panel");
     const menuBackdrop = document.getElementById("mega-menu-backdrop");
 
-    // Tabs Carousel elements & state
     const tabsViewport = document.getElementById("cm-tabs-viewport");
     const tabsEl = document.getElementById("cm-tabs");
     const tabsPrevBtn = document.getElementById("cm-tabs-prev");
     const tabsNextBtn = document.getElementById("cm-tabs-next");
     const VISIBLE_TABS = 5;
-    let currentTabIndex = 0;
     let totalTabsCount = 0;
 
-    // Cards Carousel elements & state
     const viewportEl = document.getElementById("cm-viewport");
     const stripEl = document.getElementById("cm-strip");
     const prevBtn = document.getElementById("cm-prev");
     const nextBtn = document.getElementById("cm-next");
     const VISIBLE_CARDS = 5;
-    const CARD_STEP = 170; // 152px card width + 18px gap
-    let currentIndex = 0;
+    const CARD_STEP = 170;
     let currentItemsCount = 0;
-
     let closeTimeout = null;
 
     function syncArrowState(viewport, prev, next) {
@@ -495,20 +419,13 @@
     }
 
     function attachDragSwipe(viewport, onScrollEnd) {
-      let isDown = false;
-      let startX = 0;
-      let startScroll = 0;
-      let dragged = false;
-
+      let isDown = false, startX = 0, startScroll = 0, dragged = false;
       viewport.addEventListener("pointerdown", e => {
         if (!viewport.classList.contains("is-carousel")) return;
-        isDown = true;
-        dragged = false;
-        startX = e.clientX;
-        startScroll = viewport.scrollLeft;
+        isDown = true; dragged = false;
+        startX = e.clientX; startScroll = viewport.scrollLeft;
         viewport.style.scrollBehavior = "auto";
       });
-
       viewport.addEventListener("pointermove", e => {
         if (!isDown) return;
         const dx = e.clientX - startX;
@@ -518,26 +435,18 @@
         }
         if (dragged) viewport.scrollLeft = startScroll - dx;
       });
-
       const endDrag = () => {
         if (!isDown) return;
         isDown = false;
         viewport.style.scrollBehavior = "smooth";
         onScrollEnd();
       };
-
       viewport.addEventListener("pointerup", endDrag);
       viewport.addEventListener("pointercancel", endDrag);
       viewport.addEventListener("pointerleave", endDrag);
-
       viewport.addEventListener("click", e => {
-        if (dragged) {
-          e.preventDefault();
-          e.stopPropagation();
-          dragged = false;
-        }
+        if (dragged) { e.preventDefault(); e.stopPropagation(); dragged = false; }
       }, true);
-
       viewport.addEventListener("scroll", () => onScrollEnd(), { passive: true });
     }
 
@@ -545,7 +454,6 @@
       const needsArrows = totalTabsCount > VISIBLE_TABS;
       tabsEl.classList.toggle("is-carousel", needsArrows);
       tabsViewport.classList.toggle("is-carousel", needsArrows);
-
       if (!needsArrows) {
         tabsViewport.scrollLeft = 0;
         tabsPrevBtn.hidden = true;
@@ -556,23 +464,18 @@
     }
 
     tabsPrevBtn.addEventListener("click", () => {
-      const step = Math.round(tabsViewport.clientWidth * 0.65);
-      tabsViewport.scrollLeft = Math.max(0, tabsViewport.scrollLeft - step);
+      tabsViewport.scrollLeft = Math.max(0, tabsViewport.scrollLeft - Math.round(tabsViewport.clientWidth * 0.65));
     });
-
     tabsNextBtn.addEventListener("click", () => {
       const maxScroll = Math.max(0, tabsViewport.scrollWidth - tabsViewport.clientWidth);
-      const step = Math.round(tabsViewport.clientWidth * 0.65);
-      tabsViewport.scrollLeft = Math.min(maxScroll, tabsViewport.scrollLeft + step);
+      tabsViewport.scrollLeft = Math.min(maxScroll, tabsViewport.scrollLeft + Math.round(tabsViewport.clientWidth * 0.65));
     });
-
     attachDragSwipe(tabsViewport, () => syncArrowState(tabsViewport, tabsPrevBtn, tabsNextBtn));
 
     function updateCarousel() {
       const needsArrows = currentItemsCount > VISIBLE_CARDS;
       stripEl.classList.toggle("is-carousel", needsArrows);
       viewportEl.classList.toggle("is-carousel", needsArrows);
-
       if (!needsArrows) {
         viewportEl.scrollLeft = 0;
         prevBtn.hidden = true;
@@ -585,17 +488,14 @@
     prevBtn.addEventListener("click", () => {
       viewportEl.scrollLeft = Math.max(0, viewportEl.scrollLeft - CARD_STEP * 2);
     });
-
     nextBtn.addEventListener("click", () => {
       const maxScroll = Math.max(0, viewportEl.scrollWidth - viewportEl.clientWidth);
       viewportEl.scrollLeft = Math.min(maxScroll, viewportEl.scrollLeft + CARD_STEP * 2);
     });
-
     attachDragSwipe(viewportEl, () => syncArrowState(viewportEl, prevBtn, nextBtn));
 
     function renderCards(items) {
       currentItemsCount = items.length;
-      currentIndex = 0;
       stripEl.innerHTML = items.map((it, i) =>
         `<a class="cm-card" href="${it.href}" style="--i:${i}" onclick="closeMenus(0)"><div class="cm-card-img"><img src="${it.src}" alt="${it.title}" loading="lazy"></div><span>${it.title}</span></a>`
       ).join("");
@@ -607,16 +507,11 @@
       if (!data) return;
       const tabNames = Object.keys(data.tabs);
       totalTabsCount = tabNames.length;
-      currentTabIndex = 0;
-
       tabsEl.innerHTML = tabNames.map((t, i) =>
         `<button type="button" class="cm-tab${i === 0 ? " is-active" : ""}" data-tab="${t}">${t}</button>`
       ).join("");
-
       requestAnimationFrame(() => updateTabsCarousel());
       renderCards(data.tabs[tabNames[0]]);
-
-      // Hover (and focus/click) on second-level tabs switches images smoothly
       tabsEl.querySelectorAll(".cm-tab").forEach(tab => {
         const activate = () => {
           tabsEl.querySelectorAll(".cm-tab").forEach(x => x.classList.remove("is-active"));
@@ -660,7 +555,6 @@
       if (!searchPanel.classList.contains("is-open")) closeMenus(160);
     });
 
-    // Working Search Bar
     const searchPanel = document.getElementById("cm-search-panel");
     const searchInput = document.getElementById("cm-search-input");
     const searchMeta = document.getElementById("cm-search-meta");
@@ -675,20 +569,15 @@
             it.sub.toLowerCase().includes(q)
           )
         : searchIndex.slice(0, 6);
-
       searchMeta.textContent = q
         ? `${matches.length} result${matches.length === 1 ? "" : "s"} for "${query.trim()}"`
         : "Popular pieces";
-
       if (!matches.length) {
         searchResults.innerHTML = `<div class="cm-search-empty">No pieces found matching "${query.trim()}".</div>`;
         return;
       }
       searchResults.innerHTML = matches.slice(0, 12).map((it, i) =>
-        `<a class="cm-card" href="${it.href}" style="--i:${i}" onclick="closeSearch()">
-          <div class="cm-card-img"><img src="${it.src}" alt="${it.title}"></div>
-          <span>${it.title}</span>
-        </a>`
+        `<a class="cm-card" href="${it.href}" style="--i:${i}" onclick="closeSearch()"><div class="cm-card-img"><img src="${it.src}" alt="${it.title}"></div><span>${it.title}</span></a>`
       ).join("");
     }
 
@@ -715,14 +604,9 @@
     document.getElementById("cm-search-close").onclick = () => closeSearch();
     searchInput.addEventListener("input", e => renderSearch(e.target.value));
     document.addEventListener("keydown", e => {
-      if (e.key === "Escape") {
-        closeSearch();
-        closeMenus(0);
-        closeMobileDrawer();
-      }
+      if (e.key === "Escape") { closeSearch(); closeMenus(0); closeMobileDrawer(); }
     });
 
-    // Mobile / Tablet 3-Level Side Drawer: Category -> Sub-category -> Images + View all
     const mobileDrawer = document.getElementById("mobile-drawer");
     const mobileBody = document.getElementById("mobile-drawer-body");
 
@@ -748,26 +632,17 @@
                         </a>
                       `).join("")}
                     </div>
-                    <div class="mobile-view-all">
-                      <a href="#pieces">View all ${subName}</a>
-                    </div>
+                    <div class="mobile-view-all"><a href="#pieces">View all ${subName}</a></div>
                   </div>
                 </div>
               </div>
             `).join("")}
-            <div class="mobile-view-all mobile-view-all-cat">
-              <a href="#pieces">View all ${cat.label}</a>
-            </div>
+            <div class="mobile-view-all mobile-view-all-cat"><a href="#pieces">View all ${cat.label}</a></div>
           </div>
         </div>
       </div>
-    `).join("") + `
-      <div class="mobile-drawer-view-all-global">
-        <a href="#pieces">View all creations</a>
-      </div>
-    `;
+    `).join("") + `<div class="mobile-drawer-view-all-global"><a href="#pieces">View all creations</a></div>`;
 
-    // Level 1 accordion toggle
     mobileBody.querySelectorAll(".mobile-cat-btn").forEach(btn => {
       btn.onclick = () => {
         const isOpen = btn.getAttribute("aria-expanded") === "true";
@@ -782,7 +657,6 @@
       };
     });
 
-    // Level 2 accordion toggle (reveals Level 3 images + View all)
     mobileBody.querySelectorAll(".mobile-sub-btn").forEach(btn => {
       btn.onclick = () => {
         const isOpen = btn.getAttribute("aria-expanded") === "true";
